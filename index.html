@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyNest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth" id="auth">
+  <div class="side">
+    <h1>StudyNest</h1>
+    <p>Sign in and plan what you will study today.</p>
+  </div>
+  <div class="panel">
+    <form id="registerForm">
+      <h2>Create your account</h2>
+      <label>Name <input id="rName" required></label>
+      <label>Email <input id="rEmail" type="email" required ></label>
+      <label>Password <input id="rPass" type="password" minlength="8" required></label>
+      <label>Confirm password <input id="rPass2" type="password" required></label>
+      <p class="msg" id="rMsg" role="alert"></p>
+      <button>Create account</button>
+      <p>Already registered? <a href="#login">Log in</a></p>
+    </form>
+    <form id="loginForm" hidden>
+      <h2>Log in</h2>
+      <label>Email <input id="lEmail" type="email" required ></label>
+      <label>Password <input id="lPass" type="password" required></label>
+      <p class="msg" id="lMsg" role="alert"></p>
+      <button>Log in</button>
+      <p>New here? <a href="#register">Create an account</a></p>
+    </form>
+  </div>
+</div>
+
+<div id="home" hidden>
+  <header><strong>StudyNest</strong><button id="logout">Log out</button></header>
+  <main>
+    <div class="banner"><h1 id="welcome"></h1><p>One small task at a time.</p></div>
+    <section>
+      <h2>Today’s study list</h2>
+      <form id="taskForm" class="row" style="max-width:none;display:flex">
+        <input id="task" placeholder="Example: Revise chapter 3" aria-label="New task" required>
+        <button>Add task</button>
+      </form>
+      <ul id="list"></ul>
+    </section>
+    <section class="progress">
+  <h2>Your progress</h2>
+  <p class="big" id="percent">0%</p>
+  <progress id="bar" max="100" value="0" aria-label="Tasks completed"></progress>
+  <p id="count"></p>
+</section>
+<section class="notes">
+  <h2>Quick notes</h2>
+  <textarea id="notes" rows="8" placeholder="Write anything to remember" aria-label="Quick notes"></textarea>
+</section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
